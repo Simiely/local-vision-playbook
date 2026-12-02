@@ -1,0 +1,22 @@
+# 运行依赖（Windows / NVIDIA，Python 3.12）
+#
+# torch 必须从 CUDA 源安装，否则拿到的是 CPU 构建：
+#   uv pip install torch==2.6.0 torchvision==0.21.0 \
+#     --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+torchvision==0.21.0
+
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors==0.8.0
+pillow==13.0.0
+einops==0.8.2
+addict==2.4.0
+easydict==1.14
+accelerate==1.16.0
+requests==2.34.2
+huggingface_hub==0.36.0
+
+# 构建 / 打包
+pyinstaller==6.22.3
+pywin32==311

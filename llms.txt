@@ -1,0 +1,28 @@
+# local-vision-playbook
+
+> 文档索引与机器可读入口：内容契约、类型化关系、证据与新鲜度。
+> 生成文件，勿手改。
+
+## Core
+
+- [README](./README.md)
+- [文档索引](./docs/index.md)
+- [使用说明](./docs/usage.md)
+
+## By type
+
+### how-to
+
+- [使用手册](./docs/usage.md) — 从双击 exe 到接 HTTP 接口，以及五类输入该怎么选预设。
+
+### reference
+
+- [文档索引](./docs/index.md) — local-vision-playbook 的人工导航；生成索引见 _generated/index.md。
+
+## Pitfalls
+
+- [PyPI 的 torch 在 Windows 是 CPU 构建，装完 CUDA 不可用](./docs/pitfalls/torch-cpu-on-windows.md) — 从默认源装 torch，拿到 2.6.0+cpu，cuda.is_available() 恒为 False。
+- [权重 safetensors 缺 header metadata 时，transformers 会抛 NoneType.get](./docs/pitfalls/safetensors-no-metadata.md) — from_pretrained 读 state_dict 时对 metadata 调 .get()，而该权重没有 metadata。
+- [全局 TCL_LIBRARY 指向别的程序，tkinter 直接起不来](./docs/pitfalls/tcl-library-pollution.md) — 别人打包的 Tcl 8.6.12 被写进全局环境变量，与 Python 自带的 8.6.15 冲突。
+- [温度 0 会让插画退化成重复坐标刷屏，画不满却仍不报错](./docs/pitfalls/temperature-zero-degeneration.md) — 贪心解码在元素密集的插画上陷入循环，吐几万字符却没有可用的 SVG。
+- [显存峰值由输入尺寸决定，2048 输入会瞬时多占 6.5 GB](./docs/pitfalls/vram-2048-spike.md) — 模型常驻只 6457 MiB，但 size=2048 时视觉编码器把峰值顶到 12972 MiB。

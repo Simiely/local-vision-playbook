@@ -1,0 +1,19 @@
+# 运行时产物
+.venv/
+.tools/
+models/
+out/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# 本机配置（含绝对路径，不入库）
+config.json
+
+# 日志
+logs/
+*.log
+
+# 历史实验产物
+out*/
